@@ -4,7 +4,8 @@ import { CARS, TERMS } from '../data';
 import { DA, MIN, NH, RATES } from '../config';
 import { H1, H2, TLink, useCountTo } from '../components/ui';
 
-const CAR_PER_DAY = 1000;
+// Daily car rental charges corresponding to CARS array order
+const CAR_PER_DAY = [1200, 1200, 1000, 1000];
 
 export default function Pricing() {
   const [car, setCar] = useState(0);
@@ -17,7 +18,8 @@ export default function Pricing() {
 
   const bill = Math.max(k, MIN * d);
 
-  const carCharge = CAR_PER_DAY * d;
+  const carRate = CAR_PER_DAY[car] ?? 1000;
+  const carCharge = carRate * d;
 
   const total =
     bill * r +
@@ -75,7 +77,7 @@ export default function Pricing() {
 
                 <ul className="ck">
                   <li>Minimum {MIN} km per day</li>
-                  <li>Car rental charge ₹{CAR_PER_DAY} per day</li>
+                  <li>Car rental charge ₹{CAR_PER_DAY[i] ?? 1000} per day</li>
                   <li>Driver allowance ₹{DA} per day</li>
                   <li>Night halt ₹{NH} per night</li>
                   <li>{c.seat}</li>
@@ -120,7 +122,7 @@ export default function Pricing() {
                 <ul className="ck" style={{ marginTop: 12 }}>
                   <li>Toll and parking</li>
                   <li>State entry tax</li>
-                  <li>Car rental ₹{CAR_PER_DAY} per day</li>
+                  <li>Car rental ₹{carRate} per day</li>
                   <li>Driver allowance ₹{DA} per day</li>
                   <li>Night halt ₹{NH} per night</li>
                 </ul>
@@ -188,7 +190,7 @@ export default function Pricing() {
 
             <p className="note full">
               Minimum {MIN} km per day is billed.
-              Car rental charge ₹{CAR_PER_DAY} per day.
+              Car rental charge ₹{carRate} per day.
               Toll, parking and taxes are extra.
             </p>
           </div>
