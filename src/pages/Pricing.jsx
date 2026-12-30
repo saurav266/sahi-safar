@@ -1,7 +1,7 @@
 
 import { useState } from 'react';
 import { CARS, TERMS } from '../data';
-import { DA, MIN, NH, RATES } from '../config';
+import { DA, NH, RATES } from '../config';
 import { H1, H2, TLink, useCountTo } from '../components/ui';
 
 // Daily car rental charges corresponding to CARS array order
@@ -16,7 +16,8 @@ export default function Pricing() {
   const k = Math.max(0, +km || 0);
   const d = Math.min(30, Math.max(1, +days || 1));
 
-  const bill = Math.max(k, MIN * d);
+  // Bill only for actual kilometres travelled
+  const bill = k;
 
   const carRate = CAR_PER_DAY[car] ?? 1000;
   const carCharge = carRate * d;
@@ -76,8 +77,10 @@ export default function Pricing() {
                 </div>
 
                 <ul className="ck">
-                  <li>Minimum {MIN} km per day</li>
-                  <li>Car rental charge ₹{CAR_PER_DAY[i] ?? 1000} per day</li>
+                  <li>Actual kilometres travelled</li>
+                  <li>
+                    Car rental charge ₹{CAR_PER_DAY[i] ?? 1000} per day
+                  </li>
                   <li>Driver allowance ₹{DA} per day</li>
                   <li>Night halt ₹{NH} per night</li>
                   <li>{c.seat}</li>
@@ -149,7 +152,7 @@ export default function Pricing() {
               Total distance (km)
               <input
                 type="number"
-                min="1"
+                min="0"
                 inputMode="numeric"
                 value={km}
                 onChange={(e) => setKm(e.target.value)}
@@ -189,7 +192,7 @@ export default function Pricing() {
             </TLink>
 
             <p className="note full">
-              Minimum {MIN} km per day is billed.
+              You are charged only for the actual distance travelled.
               Car rental charge ₹{carRate} per day.
               Toll, parking and taxes are extra.
             </p>
