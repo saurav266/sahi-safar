@@ -2,9 +2,9 @@
 export const SITE = {
   name: 'Sahi Safar',
   url: 'https://sahisafar.in',
-  phone: '+919113178401',
-  phoneText: '+91 91131 78401',
-  wa: '919113178401',
+  phone: '+919852768376',
+  phoneText: '+91 98527 68376',
+  wa: '919852768376',
   email: 'book.sahisafar@gmail.com',
 };
 
