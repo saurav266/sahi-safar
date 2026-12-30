@@ -5,7 +5,7 @@ import { DA, MIN, NH, RATES } from '../config';
 import { H1, H2, TLink, useCountTo } from '../components/ui';
 
 // Daily car rental charges corresponding to CARS array order
-const CAR_PER_DAY = [1000, 1000, 1200, 1200];
+const CAR_PER_DAY = [1000, 1000, 1200, 1500];
 
 export default function Pricing() {
   const [car, setCar] = useState(0);
