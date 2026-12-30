@@ -5,7 +5,6 @@ import { DA, MIN, NH, RATES } from '../config';
 import { H1, H2, TLink, useCountTo } from '../components/ui';
 
 const CAR_PER_DAY = 1000;
-const EXTRA_PER_NIGHT = 500;
 
 export default function Pricing() {
   const [car, setCar] = useState(0);
@@ -19,14 +18,12 @@ export default function Pricing() {
   const bill = Math.max(k, MIN * d);
 
   const carCharge = CAR_PER_DAY * d;
-  const nightCharge = EXTRA_PER_NIGHT * (d - 1);
 
   const total =
     bill * r +
     DA * d +
     NH * (d - 1) +
-    carCharge +
-    nightCharge;
+    carCharge;
 
   const shown = useCountTo(total);
 
@@ -81,7 +78,6 @@ export default function Pricing() {
                   <li>Car rental charge ₹{CAR_PER_DAY} per day</li>
                   <li>Driver allowance ₹{DA} per day</li>
                   <li>Night halt ₹{NH} per night</li>
-                  <li>Additional night charge ₹{EXTRA_PER_NIGHT}</li>
                   <li>{c.seat}</li>
                 </ul>
               </div>
@@ -127,7 +123,6 @@ export default function Pricing() {
                   <li>Car rental ₹{CAR_PER_DAY} per day</li>
                   <li>Driver allowance ₹{DA} per day</li>
                   <li>Night halt ₹{NH} per night</li>
-                  <li>Additional night ₹{EXTRA_PER_NIGHT}</li>
                 </ul>
               </div>
             </div>
@@ -181,7 +176,6 @@ export default function Pricing() {
                 {' + '}car ₹{carCharge}
                 {' + '}driver ₹{DA * d}
                 {' + '}night halt ₹{NH * (d - 1)}
-                {' + '}extra night ₹{nightCharge}
               </small>
             </div>
 
@@ -195,7 +189,6 @@ export default function Pricing() {
             <p className="note full">
               Minimum {MIN} km per day is billed.
               Car rental charge ₹{CAR_PER_DAY} per day.
-              Additional night charge ₹{EXTRA_PER_NIGHT} per night.
               Toll, parking and taxes are extra.
             </p>
           </div>
