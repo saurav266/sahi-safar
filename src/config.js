@@ -12,6 +12,6 @@ export const SITE = {
 export const RATES = [11, 12, 16, 19];
 export const DA = 300; // driver allowance per day
 export const NH = 300; // night halt per night
-export const MIN = 250; // minimum billed km per day
+ // minimum billed km per day
 
 export const waLink = (text) => `https://wa.me/${SITE.wa}?text=${encodeURIComponent(text)}`;
